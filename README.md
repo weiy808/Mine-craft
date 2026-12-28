@@ -1,55 +1,23 @@
-# Mine-craft
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderly | Discover the World</title>
-    <link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
+    <title>Wanderly | Discover the World</title>
+
+    <!-- Leaflet map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-/* Main map section */
-
-.map-section {
-    padding: 30px 5%;
-}
-
-.map-heading {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.map-heading h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    font-weight: 500;
-}
-
-.map-heading p {
-    color: #888;
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-#world-map {
-    width: 100%;
-    height: 650px;
-    border-radius: 12px;
-    z-index: 1;
-}
-
-@media (max-width: 700px) {
-    #world-map {
-        height: 500px;
-    }
-
-    .map-heading h1 {
-        font-size: 30px;
-    }
-}
-
     <style>
+        /* General settings */
         * {
             margin: 0;
             padding: 0;
@@ -62,6 +30,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             font-family: 'DM Sans', sans-serif;
         }
 
+        /* Navigation */
         nav {
             display: flex;
             justify-content: space-between;
@@ -82,55 +51,36 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             font-size: 13px;
         }
 
-        .hero {
-            min-height: 570px;
-            margin: 15px 4%;
-            border-radius: 12px;
-            background:
-                linear-gradient(
-                    rgba(0,0,0,0.25),
-                    rgba(0,0,0,0.35)
-                ),
-                url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1800')
-                center/cover;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 30px;
+        /* World map section */
+        .map-section {
+            padding: 30px 5% 60px;
         }
 
-        .hero p {
-            letter-spacing: 4px;
-            font-size: 12px;
+        .map-heading {
+            text-align: center;
             margin-bottom: 25px;
         }
 
-        .hero h1 {
+        .map-heading h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(42px, 7vw, 76px);
+            font-size: 42px;
             font-weight: 500;
-            margin-bottom: 20px;
         }
 
-        .hero .description {
-            letter-spacing: 0;
-            font-size: 15px;
-            line-height: 1.8;
+        .map-heading p {
+            color: #888;
+            margin-top: 10px;
+            font-size: 14px;
         }
 
-        .hero button {
-            margin-top: 25px;
-            padding: 15px 32px;
-            border: none;
-            background: #F8F7F3;
-            color: #222;
-            cursor: pointer;
-            font-size: 13px;
+        #world-map {
+            width: 100%;
+            height: 650px;
+            border-radius: 12px;
+            z-index: 1;
         }
 
+        /* Destinations section */
         section {
             padding: 85px 8%;
         }
@@ -179,6 +129,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             margin-top: 6px;
         }
 
+        /* About section */
         .about {
             background: #EEECE5;
             text-align: center;
@@ -199,6 +150,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             font-size: 14px;
         }
 
+        /* Footer */
         footer {
             padding: 35px 8%;
             display: flex;
@@ -207,6 +159,7 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             color: #777;
         }
 
+        /* Mobile responsive design */
         @media (max-width: 700px) {
             nav {
                 padding: 20px 5%;
@@ -217,8 +170,12 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
                 font-size: 11px;
             }
 
-            .hero {
-                min-height: 480px;
+            #world-map {
+                height: 500px;
+            }
+
+            .map-heading h1 {
+                font-size: 30px;
             }
 
             .destinations {
@@ -247,67 +204,62 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <body>
 
+    <!-- Navigation -->
     <nav>
         <div class="logo">Wanderly.</div>
 
         <div>
-            <a href="#destinations">Explore</a>
+            <a href="#world-map">Explore</a>
+            <a href="#destinations">Destinations</a>
             <a href="#about">About</a>
         </div>
     </nav>
 
-    <header class="hero">
-        <p>EXPLORE THE WORLD</p>
+    <!-- Interactive world map -->
+    <section class="map-section">
 
-        <h1>Discover Your<br>Next Adventure.</h1>
+        <div class="map-heading">
+            <h1>Explore the World</h1>
+            <p>Discover places worth travelling to.</p>
+        </div>
 
-        <p class="description">
-            Find inspiration, explore destinations,<br>
-            and create unforgettable journeys.
-        </p>
+        <div id="world-map"></div>
 
-        <button onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
-            Explore Destinations
-        </button>
-    
-<section class="map-section">
+    </section>
 
-    <div class="map-heading">
-        <h1>Explore the World</h1>
-        <p>Discover places worth travelling to.</p>
-    </div>
-
-    <div id="world-map"></div>
-
-</section>
-
-
+    <!-- Featured destinations -->
     <section id="destinations">
 
         <div class="section-heading">
-            <h2>Explore the World</h2>
+            <h2>Discover Destinations</h2>
             <p>Places worth discovering.</p>
         </div>
 
         <div class="destinations">
 
             <div class="destination">
-                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900"
-                     alt="Italian coastal village">
+                <img
+                    src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900"
+                    alt="Italian coastal village"
+                >
                 <h3>Italy</h3>
                 <p>Europe · Culture & Coastlines</p>
             </div>
 
             <div class="destination">
-                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
-                     alt="Mountain landscape">
+                <img
+                    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
+                    alt="Mountain landscape"
+                >
                 <h3>Switzerland</h3>
                 <p>Europe · Mountains & Nature</p>
             </div>
 
             <div class="destination">
-                <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900"
-                     alt="Beautiful tropical destination">
+                <img
+                    src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900"
+                    alt="Beautiful tropical destination"
+                >
                 <h3>Bali</h3>
                 <p>Asia · Island & Adventure</p>
             </div>
@@ -315,7 +267,9 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         </div>
     </section>
 
+    <!-- About -->
     <section class="about" id="about">
+
         <h2>Travel Beyond Ordinary.</h2>
 
         <p>
@@ -323,41 +277,66 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             From hidden destinations to unforgettable experiences,
             we believe every journey begins with curiosity.
         </p>
+
     </section>
 
+    <!-- Footer -->
     <footer>
         <div>© 2026 Wanderly. All rights reserved.</div>
         <div>Made for curious travellers.</div>
     </footer>
 
+    <!-- Leaflet map JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Create the world map
+        const map = L.map('world-map').setView([20, 10], 2);
 
-<script>
-    // Create the world map
-    const map = L.map('world-map').setView([20, 10], 2);
+        // Add map tiles from OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
 
-    // Add map tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+        // Sample travel destinations
+        const destinations = [
+            {
+                name: "Dolomites, Italy",
+                lat: 46.4102,
+                lng: 11.8440
+            },
+            {
+                name: "Tokyo, Japan",
+                lat: 35.6762,
+                lng: 139.6503
+            },
+            {
+                name: "Bali, Indonesia",
+                lat: -8.4095,
+                lng: 115.1889
+            },
+            {
+                name: "Paris, France",
+                lat: 48.8566,
+                lng: 2.3522
+            },
+            {
+                name: "Swiss Alps",
+                lat: 46.8182,
+                lng: 8.2275
+            }
+        ];
 
-    // Example travel destinations
-    const destinations = [
-        { name: "Dolomites, Italy", lat: 46.4102, lng: 11.8440 },
-        { name: "Tokyo, Japan", lat: 35.6762, lng: 139.6503 },
-        { name: "Bali, Indonesia", lat: -8.4095, lng: 115.1889 },
-        { name: "Paris, France", lat: 48.8566, lng: 2.3522 },
-        { name: "Swiss Alps", lat: 46.8182, lng: 8.2275 }
-    ];
+        // Add markers to the map
+        destinations.forEach(place => {
 
-    destinations.forEach(place => {
-        L.marker([place.lat, place.lng])
-            .addTo(map)
-            .bindPopup("<b>" + place.name + "</b>");
-    });
-</script>
+            L.marker([place.lat, place.lng])
+                .addTo(map)
+                .bindPopup("<b>" + place.name + "</b>");
+
+        });
+    </script>
+
 </body>
 </html>
-</body>
-</html>
+
