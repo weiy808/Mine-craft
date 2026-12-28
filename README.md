@@ -9,6 +9,46 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
+/* Main map section */
+
+.map-section {
+    padding: 30px 5%;
+}
+
+.map-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.map-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 500;
+}
+
+.map-heading p {
+    color: #888;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+#world-map {
+    width: 100%;
+    height: 650px;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+@media (max-width: 700px) {
+    #world-map {
+        height: 500px;
+    }
+
+    .map-heading h1 {
+        font-size: 30px;
+    }
+}
+
     <style>
         * {
             margin: 0;
@@ -229,7 +269,18 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <button onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
             Explore Destinations
         </button>
-    </header>
+    
+<section class="map-section">
+
+    <div class="map-heading">
+        <h1>Explore the World</h1>
+        <p>Discover places worth travelling to.</p>
+    </div>
+
+    <div id="world-map"></div>
+
+</section>
+
 
     <section id="destinations">
 
@@ -279,5 +330,34 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
         <div>Made for curious travellers.</div>
     </footer>
 
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    // Create the world map
+    const map = L.map('world-map').setView([20, 10], 2);
+
+    // Add map tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Example travel destinations
+    const destinations = [
+        { name: "Dolomites, Italy", lat: 46.4102, lng: 11.8440 },
+        { name: "Tokyo, Japan", lat: 35.6762, lng: 139.6503 },
+        { name: "Bali, Indonesia", lat: -8.4095, lng: 115.1889 },
+        { name: "Paris, France", lat: 48.8566, lng: 2.3522 },
+        { name: "Swiss Alps", lat: 46.8182, lng: 8.2275 }
+    ];
+
+    destinations.forEach(place => {
+        L.marker([place.lat, place.lng])
+            .addTo(map)
+            .bindPopup("<b>" + place.name + "</b>");
+    });
+</script>
+</body>
+</html>
 </body>
 </html>
